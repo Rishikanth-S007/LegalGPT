@@ -1,60 +1,24 @@
 services:
   - type: web
-    name: legalgpt-backend
+    name: legalgpt-api
     runtime: python
-    region: virginia
     plan: free
-    
-    # Build configuration
     rootDir: backend
-    buildCommand: |
-      pip install --upgrade pip
-      pip install -r requirements.txt
-      python -c "from sentence_transformers import SentenceTransformer, CrossEncoder; SentenceTransformer('all-MiniLM-L6-v2'); CrossEncoder('cross-encoder/ms-marco-MiniLM-L-6-v2')"
-    
-    # Start command
-    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --timeout-keep-alive 300
-    
-    # Environment variables
+    buildCommand: pip install -r requirements.txt && python scripts/prefetch_model.py
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.4
-      
-      - key: DATABASE_URL
-        value: sqlite:///./legal_gpt.db
-      
       - key: JWT_SECRET
         generateValue: true
-      
-      - key: SECRET_KEY
-        generateValue: true
-      
-      - key: JWT_ALGORITHM
-        value: HS256
-      
-      - key: JWT_EXPIRATION_HOURS
-        value: 24
-      
-      - key: OPENAI_API_KEY
-        value: sk-default-key-for-development
-      
-      - key: OPENAI_MODEL
-        value: gpt-3.5-turbo
-      
       - key: GOOGLE_CLIENT_ID
         value: 457325539713-as07rmv14vodsovqnht0qn4b1f4k9oiu.apps.googleusercontent.com
-      
-      - key: GOOGLE_CLIENT_SECRET
-        value: not-needed-for-basic-functionality
-      
-      - key: DEBUG
-        value: false
-    
-    # Health check
-    healthCheckPath: /
-    
-    # Persistent disk for SQLite database
-    disk:
-      name: legalgpt-data
-      mountPath: /opt/render/project/src/backend
-      sizeGB: 1
+      - key: CORS_ORIGINS
+        value: https://legal-gpt-opal.vercel.app
+      # Free instances have no persistent disk: SQLite is rebuilt (and scholarships re-seeded) on each start.
+      - key: DATABASE_URL
+        value: sqlite:////tmp/legal_gpt.db
+      # Set to 0 if the instance runs out of memory; keyword routing keeps working.
+      - key: SEMANTIC
+        value: "1"
