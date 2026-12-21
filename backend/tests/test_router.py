@@ -31,6 +31,20 @@ CASES = [
     ("Someone hacked my bank account", "Cybercrime"),
     ("Insurance company rejected my claim", "Consumer Issues"),
     ("Contractor took advance and disappeared", "Fraud/Cheating"),
+    # Police & FIR procedure (new category)
+    ("Police refused to register my FIR", "Police & FIR Procedure"),
+    ("Station is not registering my complaint, can I file a zero FIR", "Police & FIR Procedure"),
+    ("My brother was arrested last night, how do I get bail", "Police & FIR Procedure"),
+    # Armed robbery, attempt to murder, stalking, ragging, consumer
+    ("A man with a knife snatched my phone", "Theft/Robbery"),
+    ("He tried to kill me with a knife", "Murder/Homicide"),
+    ("A man keeps following me home every day", "Rape/Sexual Assault"),
+    ("Seniors in my hostel are ragging me", "Education & Student Rights"),
+    ("I bought expired medicine from a shop", "Consumer Issues"),
+    ("My company's data was locked by ransomware", "Cybercrime"),
+    ("My car was stolen from the parking lot", "Theft/Robbery"),
+    ("Someone forged my property documents and sold my land", "Property Disputes"),
+    ("The landlord refuses to return my security deposit", "Property Disputes"),
 ]
 
 NOT_LEGAL = [
@@ -40,6 +54,10 @@ NOT_LEGAL = [
     "I scraped my car on a wall",       # contains 'rape' only as a substring
     "I am learning a new skill",        # contains 'kill' only as a substring
     "Things have begun to change",      # contains 'gun' only as a substring
+    "What is the average software developer salary",
+    "Explain the plot of Inception",
+    "How do I pay rent online",
+    "How to resign gracefully",
 ]
 
 

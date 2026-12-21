@@ -117,3 +117,30 @@ def test_template_choice_without_model_uses_word_overlap(engine):
     stick = eng.predict("Someone hit me with a stick")
     assert acid["source_situation"] == "acid was thrown on my face"
     assert stick["source_situation"] == "someone hit me with a stick"
+
+
+def test_hybrid_does_not_duplicate_act_helpline_or_pocso_note(engine, monkeypatch):
+    rec = eng._kb[2]["structured"]
+    rec["applicable_law"] = "DV Act; Juvenile Justice Act (cruelty to a child)"
+    rec["legal_position"] = "The POCSO Act also applies."
+    rec["helpline"] = "181 / 1098 (Childline)"
+    _sims(monkeypatch, {2: 0.9})
+    out = eng.predict("My father-in-law physically abused my children")["structured_data"]
+    assert out["applicable_law"].count("Juvenile Justice") == 1
+    assert out["legal_position"].count("POCSO") == 1
+    assert out["helpline"].count("1098") == 1
+
+
+def test_hybrid_adds_missing_pieces(engine, monkeypatch):
+    _sims(monkeypatch, {2: 0.9})
+    out = eng.predict("My father-in-law physically abused my children")["structured_data"]
+    assert "Juvenile Justice" in out["applicable_law"]
+    assert "POCSO" in out["legal_position"]
+    assert "1098" in out["helpline"]
+
+
+def test_builder_game_query_is_distrusted_by_the_similarity_guard(engine, monkeypatch):
+    # router says Consumer Issues ("builder"), but nothing in that category is similar
+    monkeypatch.setattr(eng, "route", lambda q: "Labour Law")
+    _sims(monkeypatch, {6: 0.10})
+    assert eng.predict("best builder game on pc")["category"] != "Labour Law"

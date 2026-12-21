@@ -170,12 +170,17 @@ def _hybrid_result(query: str) -> dict:
     if dv is None:
         return _out_of_scope()
     s = dict(dv["structured"])
-    s["applicable_law"] = f'{s["applicable_law"]}; Juvenile Justice Act (cruelty to a child)'
-    s["legal_position"] = (
-        s["legal_position"]
-        + "\n\nIf the abuse of the child was sexual, the POCSO Act applies as well."
-    )
-    s["helpline"] = (s.get("helpline") or "").rstrip() + " / 1098 (Childline)"
+    if "Juvenile Justice" not in s["applicable_law"]:
+        s["applicable_law"] = f'{s["applicable_law"]}; Juvenile Justice Act (cruelty to a child)'
+    if "POCSO" not in s["legal_position"]:
+        s["legal_position"] = (
+            s["legal_position"]
+            + "\n\nIf the abuse of the child was sexual, the POCSO Act applies as well."
+        )
+    helpline = (s.get("helpline") or "").rstrip()
+    if "1098" not in helpline:
+        helpline = f"{helpline} / 1098 (Childline)" if helpline else "1098 (Childline)"
+    s["helpline"] = helpline
     return {
         "structured_data": s,
         "category": HYBRID,
