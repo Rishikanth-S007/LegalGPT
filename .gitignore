@@ -15,6 +15,7 @@ venv/
 *.egg-info/
 
 # ML Model files — FAISS index is small (746KB), safe to commit
+backend/models/
 *.bin
 *.gguf
 # Exclude FAISS files by default, but allow specific ones below
@@ -23,6 +24,7 @@ venv/
 
 # Database
 *.db
+backend/*.db
 *.sqlite
 *.sqlite3
 legal_gpt.db
