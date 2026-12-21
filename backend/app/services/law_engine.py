@@ -1,22 +1,27 @@
-"""LegalGPT engine (slim): keyword router first, ONNX embeddings as the semantic fallback.
+"""LegalGPT engine (slim): keyword router first, ONNX embeddings for fallback and sanity checks.
 
-Why this shape:
-  * Keyword-routed queries are answered from a small JSON knowledge base, so they work
-    the instant the server is up (no model needed).
-  * Queries with no keyword match fall back to nearest-neighbour search over sentence
-    embeddings (fastembed / ONNX, ~90 MB, no torch), which loads in a background thread.
-
-Build the knowledge base once with scripts/build_kb.py and commit data/kb.json and
-data/kb_embeddings.npy.
+Changes in this revision (all found while reviewing the Codespace test run):
+  * _semantic(): rows below SEMANTIC_MIN no longer vote; only categories within BAND of the
+    best hit compete; the winner returns its own best score (not the global top).
+  * has_legal_signal() gate removed. Unmatched queries always go to the semantic search. While the
+    model is still loading, the call waits up to WARMUP_WAIT_S instead of guessing "Out of Scope".
+  * SEMANTIC=0 now really means keyword-only. Before, every unmatched legal query returned 503 forever.
+  * Without the model (warm-up or SEMANTIC=0) the template inside a category is chosen by word
+    overlap. Before it took the first row, which could be the acid-attack template for any assault.
+  * A keyword hit is sanity-checked against the knowledge base ("software developer salary" used
+    to get a confident Labour Law answer).
+  * Embedding calls are serialised with a lock (HF tokenizers raise "Already borrowed" when two
+    request threads call them at once).
 """
 import json
 import os
+import re
 import threading
 from typing import Dict, List, Optional, Tuple
 
 import numpy as np
 
-from app.services.legal_router import HYBRID, has_legal_signal, route
+from app.services.legal_router import HYBRID, route
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.normpath(os.path.join(BASE, "..", "..", "data"))
@@ -25,9 +30,15 @@ KB_PATH = os.path.join(DATA_DIR, "kb.json")
 EMB_PATH = os.path.join(DATA_DIR, "kb_embeddings.npy")
 MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
 
-# Cosine similarity below which a semantic match is rejected as out of scope.
-# Starting value, not calibrated: tune it against a labelled set of queries.
-SEMANTIC_MIN = 0.40
+SEMANTIC_ENABLED = os.getenv("SEMANTIC", "1") != "0"
+
+# Starting values, not calibrated: run scripts/eval_semantic.py and tune them on your data.
+SEMANTIC_MIN = 0.40      # floor for an embedding-only match
+BAND = 0.05              # categories within this of the best hit may compete
+TOP_K = 5
+LOW_CONFIDENCE = 0.55    # below this the UI should say "closest match"
+KEYWORD_MIN = 0.25       # a keyword route whose best in-category similarity is below this is distrusted
+WARMUP_WAIT_S = 8.0
 
 DISCLAIMER = "AI-generated guidance only. Consult a licensed advocate for court matters."
 
@@ -37,6 +48,10 @@ _by_category: Dict[str, List[int]] = {}
 _model = None
 _kb_ready = threading.Event()
 _model_ready = threading.Event()
+_embed_lock = threading.Lock()
+
+_STOP = {"my", "i", "me", "the", "a", "an", "to", "and", "of", "was", "is", "in", "for", "on",
+         "by", "with", "it", "he", "she", "they", "that", "this", "has", "have", "had", "at"}
 
 
 class EngineWarming(Exception):
@@ -58,38 +73,54 @@ def load_kb() -> None:
 
 
 def load_model() -> None:
-    """Slow (first run downloads the model). Call from a background thread."""
+    """Slow on first run (downloads the model). Call from a background thread."""
     global _model
     from fastembed import TextEmbedding
 
-    model = TextEmbedding(model_name=MODEL_NAME, cache_dir=MODEL_DIR)
+    model = TextEmbedding(model_name=MODEL_NAME, cache_dir=MODEL_DIR, threads=1)
     list(model.embed(["warm up"]))
     _model = model
     _model_ready.set()
 
 
 def status() -> dict:
-    return {"kb_ready": _kb_ready.is_set(), "semantic_ready": _model_ready.is_set(), "records": len(_kb)}
+    return {"kb_ready": _kb_ready.is_set(), "semantic_ready": _model_ready.is_set(),
+            "semantic_enabled": SEMANTIC_ENABLED, "records": len(_kb)}
 
 
 def _embed(text: str) -> np.ndarray:
-    vec = np.asarray(next(iter(_model.embed([text]))), dtype="float32")
+    with _embed_lock:
+        vec = np.asarray(next(iter(_model.embed([text]))), dtype="float32")
     norm = float(np.linalg.norm(vec)) or 1.0
     return vec / norm
 
 
+def _tokens(text: str) -> set:
+    return {t for t in re.findall(r"[a-z0-9]+", text.lower()) if t not in _STOP}
+
+
 def _semantic(query: str) -> Optional[Tuple[str, float]]:
-    if not _model_ready.is_set():
+    """Return (category, that category's best similarity), None if nothing clears the floor."""
+    if not SEMANTIC_ENABLED:
+        return None
+    if not _model_ready.wait(timeout=WARMUP_WAIT_S):
         raise EngineWarming()
     sims = _emb @ _embed(query)
-    top = np.argsort(sims)[::-1][:5]
-    if float(sims[top[0]]) < SEMANTIC_MIN:
-        return None
+    best: Dict[str, float] = {}
     votes: Dict[str, float] = {}
-    for i in top:
+    for i in np.argsort(sims)[::-1][:TOP_K]:
+        s = float(sims[i])
+        if s < SEMANTIC_MIN:
+            break  # sorted, so the rest are lower
         cat = _kb[int(i)]["category"]
-        votes[cat] = votes.get(cat, 0.0) + float(sims[i])
-    return max(votes, key=votes.get), float(sims[top[0]])
+        best[cat] = max(best.get(cat, 0.0), s)
+        votes[cat] = votes.get(cat, 0.0) + s
+    if not best:
+        return None
+    top = max(best.values())
+    eligible = [c for c in best if best[c] >= top - BAND]
+    winner = max(eligible, key=lambda c: votes[c])
+    return winner, best[winner]
 
 
 def _best_in_category(query: str, category: str) -> Tuple[Optional[dict], Optional[float]]:
@@ -100,7 +131,15 @@ def _best_in_category(query: str, category: str) -> Tuple[Optional[dict], Option
         sims = _emb[idx] @ _embed(query)
         j = int(np.argmax(sims))
         return _kb[idx[j]], float(sims[j])
-    return _kb[idx[0]], None
+    # No model (still loading, or SEMANTIC=0): pick the template by word overlap with the question.
+    q = _tokens(query)
+    best_i, best_score = idx[0], -1.0
+    for i in idx:
+        s = _tokens(_kb[i]["situation"])
+        score = len(q & s) / (len(q | s) or 1)
+        if score > best_score:
+            best_i, best_score = i, score
+    return _kb[best_i], None
 
 
 def _out_of_scope() -> dict:
@@ -122,6 +161,7 @@ def _out_of_scope() -> dict:
         "category": None,
         "method": "none",
         "match_score": None,
+        "low_confidence": False,
     }
 
 
@@ -141,6 +181,7 @@ def _hybrid_result(query: str) -> dict:
         "category": HYBRID,
         "method": "keyword",
         "match_score": round(score, 2) if score is not None else None,
+        "low_confidence": False,
         "relevant_statute": dv["statute"],
         "source_situation": dv["situation"],
     }
@@ -152,30 +193,34 @@ def predict(query: str) -> dict:
         return _out_of_scope()
 
     category = route(q)
-    method = "keyword"
-    score: Optional[float] = None
-
-    if category is None and has_legal_signal(q):
-        found = _semantic(q)  # may raise EngineWarming
-        if found:
-            category, score = found
-            method = "semantic"
-
-    if category is None:
-        return _out_of_scope()
     if category == HYBRID:
         return _hybrid_result(q)
 
-    record, in_cat_score = _best_in_category(q, category)
+    method = "keyword"
+    record: Optional[dict] = None
+    score: Optional[float] = None
+
+    if category is not None:
+        record, score = _best_in_category(q, category)
+        if score is not None and score < KEYWORD_MIN:
+            category, record, score = None, None, None  # keyword fired on an unrelated sentence
+
+    if category is None:
+        found = _semantic(q)  # may raise EngineWarming
+        if found is None:
+            return _out_of_scope()
+        category, score = found
+        method = "semantic"
+        record, _ = _best_in_category(q, category)
+
     if record is None:
         return _out_of_scope()
-    if score is None:
-        score = in_cat_score
     return {
         "structured_data": dict(record["structured"]),
         "category": category,
         "method": method,
         "match_score": round(score, 2) if score is not None else None,
+        "low_confidence": method == "semantic" and score is not None and score < LOW_CONFIDENCE,
         "relevant_statute": record["statute"],
         "source_situation": record["situation"],
     }
