@@ -142,6 +142,24 @@ def _best_in_category(query: str, category: str) -> Tuple[Optional[dict], Option
     return _kb[best_i], None
 
 
+def related(query: str, categories: List[str], exclude_situation: Optional[str] = None, k: int = 2) -> List[dict]:
+    """Up to k other knowledge-base records from these categories, most similar to the query first.
+
+    Used as extra grounding context for the LLM layer. Never blocks on the model: without it the
+    ranking falls back to word overlap.
+    """
+    idx = [i for c in categories for i in _by_category.get(c, []) if _kb[i]["situation"] != exclude_situation]
+    if not idx:
+        return []
+    if _model_ready.is_set():
+        sims = _emb[idx] @ _embed(query)
+        order = [idx[int(j)] for j in np.argsort(sims)[::-1]]
+    else:
+        q = _tokens(query)
+        order = sorted(idx, key=lambda i: -len(q & _tokens(_kb[i]["situation"])))
+    return [_kb[i] for i in order[:k]]
+
+
 def _out_of_scope() -> dict:
     return {
         "structured_data": {
