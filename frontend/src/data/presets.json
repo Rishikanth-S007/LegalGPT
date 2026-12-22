@@ -1,0 +1,154 @@
+[
+ {
+  "id": "theft",
+  "category": "Theft/Robbery",
+  "query": {
+   "en": "They stole my wallet",
+   "hi": "मेरा बटुआ चोरी हो गया"
+  },
+  "answer": {
+   "en": {
+    "applicable_law": "Bharatiya Nyaya Sanhita (BNS), 2023: Sections 303, 305, 306",
+    "legal_position": "Taking movable property out of someone's possession without consent and with dishonest intent is theft under BNS Section 303 (up to 3 years, or a fine, or both). The punishment goes up to 7 years and a fine when the theft is from a dwelling house, a vehicle or a place of worship (Section 305), or by a clerk or servant from the person who employs them (Section 306). Theft is a cognizable offence: the police can register an FIR without a magistrate's order, and you can lodge it at any police station (a Zero FIR) or online where your state offers e-FIR.",
+    "predicted_outcome": "Recovery and prosecution depend on identifying the thief, and a prompt FIR with serial numbers, photographs and CCTV makes both more likely.",
+    "risk_level": "Medium",
+    "next_steps": [
+     "File an FIR at the nearest police station (any station must record it) and ask for a free copy",
+     "List what was taken with bills, serial or IMEI numbers and photographs",
+     "Preserve CCTV footage and note down witnesses before the footage is overwritten",
+     "Block stolen phones, SIM cards and bank cards at once and inform your insurer if the item was insured"
+    ],
+    "helpline": "100 / 112 (Police)",
+    "disclaimer": "AI-generated guidance based on the law as reviewed in December 2026. It is not legal advice; confirm sections and penalties with a licensed advocate before acting."
+   },
+   "hi": {
+    "applicable_law": "Bharatiya Nyaya Sanhita (BNS), 2023: Sections 303, 305, 306",
+    "legal_position": "किसी की चल संपत्ति को उसकी सहमति के बिना और बेईमानी की नीयत से उसके कब्ज़े से ले लेना BNS की धारा 303 के तहत चोरी है (3 साल तक की कैद, या जुर्माना, या दोनों)। जब चोरी किसी रिहायशी मकान, वाहन या पूजा-स्थल से हो, या किसी क्लर्क या नौकर द्वारा अपने नियोक्ता से हो, तो सज़ा 7 साल तक और जुर्माना हो सकती है (धारा 305 और 306)। चोरी संज्ञेय अपराध है: पुलिस मजिस्ट्रेट के आदेश के बिना FIR दर्ज कर सकती है, और आप इसे किसी भी थाने में (ज़ीरो FIR) या जहाँ आपके राज्य में सुविधा हो वहाँ ऑनलाइन e-FIR के रूप में दर्ज करा सकते हैं।",
+    "predicted_outcome": "बरामदगी और मुकदमा इस पर निर्भर करते हैं कि चोर की पहचान हो पाती है या नहीं; सीरियल नंबर, फ़ोटो और CCTV के साथ तुरंत दर्ज कराई गई FIR से दोनों की संभावना बढ़ती है।",
+    "risk_level": "Medium",
+    "next_steps": [
+     "नज़दीकी थाने में FIR दर्ज कराइए (कोई भी थाना इसे दर्ज करने को बाध्य है) और उसकी मुफ़्त प्रति माँगिए",
+     "जो चीज़ें गई हैं उनकी सूची बिल, सीरियल या IMEI नंबर और फ़ोटो के साथ बनाइए",
+     "CCTV फ़ुटेज सुरक्षित करवाइए और फ़ुटेज मिटने से पहले गवाहों के नाम नोट कर लीजिए",
+     "चोरी हुए फ़ोन, सिम और बैंक कार्ड तुरंत ब्लॉक कराइए, और सामान का बीमा था तो बीमा कंपनी को सूचित कीजिए"
+    ],
+    "helpline": "100 / 112 (पुलिस)",
+    "disclaimer": "यह जानकारी दिसंबर 2026 तक की समीक्षा की गई कानूनी स्थिति पर आधारित सामान्य मार्गदर्शन है, कानूनी सलाह नहीं। कार्रवाई से पहले धाराओं और सज़ाओं की पुष्टि किसी लाइसेंसधारी वकील से कर लें।"
+   }
+  }
+ },
+ {
+  "id": "wages_benefits",
+  "category": "Labour Law",
+  "query": {
+   "en": "My employer has not paid my salary for three months",
+   "hi": "मालिक ने तीन महीने से मेरी तनख़्वाह नहीं दी"
+  },
+  "answer": {
+   "en": {
+    "applicable_law": "Code on Wages, 2019; Code on Social Security, 2020; Occupational Safety, Health and Working Conditions Code, 2020",
+    "legal_position": "The Code on Wages, 2019 requires monthly wages to be paid by the 7th day of the following month, bars unauthorised deductions and requires at least the minimum wage. Overtime is allowed only with the worker's consent and must be paid at twice the normal rate. Provident fund, ESI, gratuity and maternity benefit now come under the Code on Social Security, 2020: gratuity is generally payable after 5 years of service and after 1 year for fixed-term employees, and maternity benefit is 26 weeks for the first two children. Employers must give an appointment letter and wage slips. Claims for unpaid wages go to the Labour Commissioner or Inspector-cum-Facilitator, and PF and ESI complaints go to the EPFO and ESIC grievance portals.",
+    "predicted_outcome": "Unpaid wage and benefit claims are usually recoverable with documents such as payslips, bank statements and the appointment letter; the labour authority can order payment.",
+    "risk_level": "Medium",
+    "next_steps": [
+     "Gather your offer letter, payslips and bank statements and calculate what is unpaid",
+     "Send a written demand to HR or the employer by email and registered post",
+     "File a claim with the Labour Commissioner or Inspector-cum-Facilitator, and use the EPFO or ESIC grievance portals for PF or ESI problems",
+     "Do not accept a partial settlement in exchange for a no-claim certificate without legal advice"
+    ],
+    "helpline": "Assistant Labour Commissioner (state) / 15100 (Legal Aid)",
+    "disclaimer": "AI-generated guidance based on the law as reviewed in December 2026. It is not legal advice; confirm sections and penalties with a licensed advocate before acting."
+   },
+   "hi": {
+    "applicable_law": "Code on Wages, 2019; Code on Social Security, 2020; Occupational Safety, Health and Working Conditions Code, 2020",
+    "legal_position": "वेतन संहिता, 2019 के अनुसार मासिक वेतन अगले महीने की 7 तारीख तक देना ज़रूरी है, अनधिकृत कटौतियाँ मना हैं और कम से कम न्यूनतम वेतन देना होगा। ओवरटाइम कर्मचारी की सहमति से ही हो सकता है और उसका भुगतान सामान्य दर से दोगुना होना चाहिए। भविष्य निधि, ESI, ग्रेच्युटी और मातृत्व लाभ अब सामाजिक सुरक्षा संहिता, 2020 के अंतर्गत आते हैं: ग्रेच्युटी आमतौर पर 5 साल की सेवा के बाद और तय अवधि वाले कर्मचारियों के लिए 1 साल के बाद देय होती है, और मातृत्व लाभ पहले दो बच्चों के लिए 26 सप्ताह का है। नियोक्ता को नियुक्ति पत्र और वेतन पर्ची देनी होगी। बकाया वेतन के दावे श्रम आयुक्त या निरीक्षक-सह-सुविधाकर्ता के पास जाते हैं, और PF तथा ESI की शिकायतें EPFO और ESIC के शिकायत पोर्टल पर की जाती हैं।",
+    "predicted_outcome": "बकाया वेतन और लाभों के दावे आमतौर पर वसूले जा सकते हैं, बशर्ते वेतन पर्ची, बैंक विवरण और नियुक्ति पत्र जैसे दस्तावेज़ हों; श्रम प्राधिकरण भुगतान का आदेश दे सकता है।",
+    "risk_level": "Medium",
+    "next_steps": [
+     "अपना ऑफ़र लेटर, वेतन पर्चियाँ और बैंक विवरण इकट्ठा कीजिए और हिसाब लगाइए कि कितना बकाया है",
+     "HR या नियोक्ता को ईमेल और रजिस्टर्ड डाक से लिखित माँग भेजिए",
+     "श्रम आयुक्त या निरीक्षक-सह-सुविधाकर्ता के पास दावा दर्ज कीजिए, और PF या ESI की समस्या के लिए EPFO या ESIC के शिकायत पोर्टल का उपयोग कीजिए",
+     "कानूनी सलाह के बिना 'कोई दावा नहीं' प्रमाणपत्र के बदले आंशिक समझौता स्वीकार न कीजिए"
+    ],
+    "helpline": "सहायक श्रम आयुक्त (राज्य) / 15100 (विधिक सहायता)",
+    "disclaimer": "यह जानकारी दिसंबर 2026 तक की समीक्षा की गई कानूनी स्थिति पर आधारित सामान्य मार्गदर्शन है, कानूनी सलाह नहीं। कार्रवाई से पहले धाराओं और सज़ाओं की पुष्टि किसी लाइसेंसधारी वकील से कर लें।"
+   }
+  }
+ },
+ {
+  "id": "builder_delay",
+  "category": "Consumer Issues",
+  "query": {
+   "en": "The builder delayed my flat by three years",
+   "hi": "बिल्डर ने मेरे फ़्लैट में तीन साल की देरी कर दी"
+  },
+  "answer": {
+   "en": {
+    "applicable_law": "Real Estate (Regulation and Development) Act, 2016: Sections 18, 31; Consumer Protection Act, 2019; BNS Sections 316, 318",
+    "legal_position": "If a promoter fails to hand over a flat by the date in the agreement, RERA Section 18 lets you either withdraw and get a refund with interest, or stay in the project and get interest for every month of delay. File a complaint with your state's RERA Authority (Section 31), where the project must be RERA-registered, or approach the Consumer Commission; the Supreme Court held in Imperia Structures v. Anil Patni (2020) that the consumer remedy exists alongside RERA. If the builder took your money and abandoned the project, or sold the same flat twice, it can also be cheating and criminal breach of trust under BNS Sections 318 and 316.",
+    "predicted_outcome": "Refund with interest is the usual relief for a long delay; RERA registration, the agreement's possession date and your payment receipts decide the claim.",
+    "risk_level": "Medium",
+    "next_steps": [
+     "Check the project's RERA registration number and the possession date in your builder-buyer agreement",
+     "Send a written notice demanding possession or a refund with interest and keep the postal receipt",
+     "File a complaint with the state RERA Authority or the Consumer Commission, choosing one forum for the same relief",
+     "If money was taken and the project abandoned, also file a police complaint for cheating"
+    ],
+    "helpline": "1915 (National Consumer Helpline) / State RERA Authority",
+    "disclaimer": "AI-generated guidance based on the law as reviewed in December 2026. It is not legal advice; confirm sections and penalties with a licensed advocate before acting."
+   },
+   "hi": {
+    "applicable_law": "Real Estate (Regulation and Development) Act, 2016: Sections 18, 31; Consumer Protection Act, 2019; BNS Sections 316, 318",
+    "legal_position": "यदि प्रमोटर समझौते में लिखी तारीख तक फ़्लैट नहीं सौंपता, तो RERA की धारा 18 के तहत आप या तो परियोजना से हटकर ब्याज सहित रकम वापस ले सकते हैं, या परियोजना में बने रहकर देरी के हर महीने का ब्याज पा सकते हैं। अपने राज्य के RERA प्राधिकरण में शिकायत कीजिए (धारा 31), जहाँ परियोजना का RERA-पंजीकृत होना ज़रूरी है, या उपभोक्ता आयोग जाइए; सुप्रीम कोर्ट ने Imperia Structures v. Anil Patni (2020) में कहा कि उपभोक्ता का उपाय RERA के साथ-साथ उपलब्ध रहता है। यदि बिल्डर पैसे लेकर परियोजना छोड़ दे, या एक ही फ़्लैट दो बार बेच दे, तो यह BNS की धाराओं 318 और 316 के तहत धोखाधड़ी और आपराधिक विश्वासघात भी हो सकता है।",
+    "predicted_outcome": "लंबी देरी में आमतौर पर ब्याज सहित रिफ़ंड मिलता है; RERA पंजीकरण, समझौते में कब्ज़े की तारीख और भुगतान की रसीदें दावे का फ़ैसला करती हैं।",
+    "risk_level": "Medium",
+    "next_steps": [
+     "परियोजना का RERA पंजीकरण नंबर और बिल्डर-खरीदार समझौते में कब्ज़े की तारीख जाँचिए",
+     "कब्ज़ा या ब्याज सहित रिफ़ंड माँगते हुए लिखित नोटिस भेजिए और डाक की रसीद सँभालकर रखिए",
+     "एक ही राहत के लिए एक ही मंच चुनकर राज्य RERA प्राधिकरण या उपभोक्ता आयोग में शिकायत कीजिए",
+     "यदि पैसे लिए गए और परियोजना छोड़ दी गई, तो धोखाधड़ी की पुलिस शिकायत भी दर्ज कीजिए"
+    ],
+    "helpline": "1915 (राष्ट्रीय उपभोक्ता हेल्पलाइन) / राज्य RERA प्राधिकरण",
+    "disclaimer": "यह जानकारी दिसंबर 2026 तक की समीक्षा की गई कानूनी स्थिति पर आधारित सामान्य मार्गदर्शन है, कानूनी सलाह नहीं। कार्रवाई से पहले धाराओं और सज़ाओं की पुष्टि किसी लाइसेंसधारी वकील से कर लें।"
+   }
+  }
+ },
+ {
+  "id": "fir",
+  "category": "Police & FIR Procedure",
+  "query": {
+   "en": "The police refused to register my FIR",
+   "hi": "पुलिस ने मेरी FIR दर्ज करने से मना कर दिया"
+  },
+  "answer": {
+   "en": {
+    "applicable_law": "Bharatiya Nagarik Suraksha Sanhita (BNSS), 2023: Sections 173, 175(3); Lalita Kumari v. Government of U.P. (2014)",
+    "legal_position": "For a cognizable offence the police must register an FIR, and they cannot refuse because the incident happened in another area: any police station must record it as a Zero FIR and transfer it (BNSS Section 173(1)). You can report orally, in writing or electronically, and if you report electronically you must sign within 3 days. You are entitled to a free copy of the FIR. For offences punishable with 3 years or more but less than 7 years, the officer may, with a DSP's permission, hold a preliminary enquiry of up to 14 days before registering (Section 173(3)). If the station still refuses, send your complaint in writing to the Superintendent of Police (Section 173(4)); if the SP does not act, apply to a Magistrate, supported by an affidavit (Section 175(3)). Lalita Kumari v. Government of U.P. (2014) holds that registration is mandatory when the information discloses a cognizable offence.",
+    "predicted_outcome": "Most refusals end once the complaint is in writing, acknowledged and escalated to the Superintendent of Police; the Magistrate route is the final remedy.",
+    "risk_level": "Low",
+    "next_steps": [
+     "Ask politely for an FIR to be registered, note the officer's name and the time and submit the complaint in writing for a stamped acknowledgement",
+     "Try another police station (a Zero FIR) or your state police's e-FIR facility",
+     "Post or email the complaint to the Superintendent or Commissioner of Police (BNSS Section 173(4))",
+     "If there is still no action, apply to the Magistrate with an affidavit (BNSS Section 175(3)), with help from a lawyer or legal aid"
+    ],
+    "helpline": "112 / 100 (Police) / 15100 (Legal Aid)",
+    "disclaimer": "AI-generated guidance based on the law as reviewed in December 2026. It is not legal advice; confirm sections and penalties with a licensed advocate before acting."
+   },
+   "hi": {
+    "applicable_law": "Bharatiya Nagarik Suraksha Sanhita (BNSS), 2023: Sections 173, 175(3); Lalita Kumari v. Government of U.P. (2014)",
+    "legal_position": "संज्ञेय अपराध में पुलिस को FIR दर्ज करनी ही होती है, और वह यह कहकर मना नहीं कर सकती कि घटना दूसरे क्षेत्र में हुई: कोई भी थाना इसे ज़ीरो FIR के रूप में दर्ज करके आगे भेजेगा (BNSS की धारा 173(1))। आप मौखिक, लिखित या इलेक्ट्रॉनिक रूप से सूचना दे सकते हैं, और इलेक्ट्रॉनिक रूप से देने पर 3 दिन के भीतर हस्ताक्षर करना ज़रूरी है। FIR की मुफ़्त प्रति पाना आपका अधिकार है। जिन अपराधों में 3 साल या उससे अधिक लेकिन 7 साल से कम की सज़ा है, उनमें अधिकारी DSP की अनुमति से FIR दर्ज करने से पहले 14 दिन तक की प्रारंभिक जाँच कर सकता है (धारा 173(3))। यदि थाना फिर भी मना करे, तो अपनी शिकायत लिखित रूप में पुलिस अधीक्षक (SP) को भेजिए (धारा 173(4)); SP भी कार्रवाई न करे तो हलफ़नामे के साथ मजिस्ट्रेट के पास आवेदन कीजिए (धारा 175(3))। Lalita Kumari v. Government of U.P. (2014) के अनुसार, सूचना से संज्ञेय अपराध का पता चलने पर FIR दर्ज करना अनिवार्य है।",
+    "predicted_outcome": "ज़्यादातर इनकार तब खत्म हो जाते हैं जब शिकायत लिखित में दी जाए, उसकी पावती ली जाए और उसे पुलिस अधीक्षक तक पहुँचाया जाए; मजिस्ट्रेट का रास्ता अंतिम उपाय है।",
+    "risk_level": "Low",
+    "next_steps": [
+     "विनम्रता से FIR दर्ज करने को कहिए, अधिकारी का नाम और समय नोट कीजिए, और शिकायत लिखित में देकर मोहर लगी पावती लीजिए",
+     "किसी दूसरे थाने में (ज़ीरो FIR) या अपने राज्य पुलिस की e-FIR सुविधा से कोशिश कीजिए",
+     "शिकायत को पुलिस अधीक्षक या पुलिस आयुक्त को डाक या ईमेल से भेजिए (BNSS धारा 173(4))",
+     "फिर भी कार्रवाई न हो तो वकील या विधिक सहायता की मदद से हलफ़नामे के साथ मजिस्ट्रेट के पास आवेदन कीजिए (BNSS धारा 175(3))"
+    ],
+    "helpline": "112 / 100 (पुलिस) / 15100 (विधिक सहायता)",
+    "disclaimer": "यह जानकारी दिसंबर 2026 तक की समीक्षा की गई कानूनी स्थिति पर आधारित सामान्य मार्गदर्शन है, कानूनी सलाह नहीं। कार्रवाई से पहले धाराओं और सज़ाओं की पुष्टि किसी लाइसेंसधारी वकील से कर लें।"
+   }
+  }
+ }
+]

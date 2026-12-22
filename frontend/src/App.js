@@ -1,21 +1,17 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import ServiceSelection from './components/ServiceSelection';
-import ChatInterface from './components/ChatInterface';
-import { AuthProvider } from './context/AuthContext';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import Workspace from './pages/Workspace';
 
-function App() {
+// /local-law is the address the live portfolio already links to, so it stays.
+export default function App() {
   return (
-    <AuthProvider>
-      <Router>
-        <Routes>
-          <Route path="/" element={<ServiceSelection />} />
-          <Route path="/local-law" element={<ChatInterface serviceType="lawTeller" />} />
-          <Route path="/scholarship" element={<ChatInterface serviceType="scholarship" />} />
-        </Routes>
-      </Router>
-    </AuthProvider>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Navigate to="/local-law" replace />} />
+        <Route path="/local-law" element={<Workspace tab="legal" />} />
+        <Route path="/scholarship" element={<Workspace tab="scholarship" />} />
+        <Route path="*" element={<Navigate to="/local-law" replace />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
-
-export default App;
