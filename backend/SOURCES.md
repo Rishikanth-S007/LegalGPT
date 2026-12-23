@@ -1,8 +1,10 @@
 # LegalGPT knowledge base: sources and what still needs your check
 
-Last reviewed in the generator: 21 December 2026.
+Last reviewed in the generator: 21 December 2026. [A] audit and template fixes: 23 December 2026.
 
 [V] = I checked it against a source I fetched during this work.
+[A] = audited on 23 December 2026 against a government-hosted or official copy (listed below). India Code itself
+was not reachable during the audit, so the [A] items still deserve a final look there.
 [M] = from my own knowledge, NOT re-checked. Spot-check these against the Act text on
 https://www.indiacode.nic.in before you rely on them. Search the section number and read the
 penalty clause.
@@ -21,17 +23,38 @@ penalty clause.
 | e-Jagriti unified e-Daakhil, OCMS, NCDRC CMS and CONFONET from 1 Jan 2025 | Consumer Affairs Ministry announcements |
 | UGC anti-ragging regulations are of 2009 (not 2015); helpline 1800-180-5522 | UGC / antiragging.in |
 
-## [M] Needs your spot-check (from my knowledge)
+## [A] Audited on 23 December 2026
 
-- BNS punishment terms: 65, 66, 70, 106(1), 124(1)/(2), 140(1)/(2), 304(2) and 311 (check the term and fine wording), 103(1), 329(3)/(4), 301, 75.
-- Arms Act: the exact sub-section split 25(1), 25(1A), 25(1B), 25(9) and 27(3). The 2 to 5 years for ordinary possession, 2 years or Rs 1 lakh for celebratory firing, and life or death under 27(3) are not confirmed.
-- NDPS: quantity bands (small, intermediate, commercial) and the section 27 term.
-- Motor Vehicles Act: sections 161, 184 and 185 penalty amounts.
-- Protection of Women from Domestic Violence Act section numbers; JJ Act section 75; IT Act penalty amounts.
-- RBI 3-working-day zero-liability for unauthorised transactions; Insurance Ombudsman Rs 30 lakh limit and 1-year limitation.
-- Case law: Imperia Structures v. Anil Patni (2020); Bachpan Bachao Andolan (2013).
-- Consumer: District Commission limit Rs 50 lakh, no fee up to Rs 5 lakh, e-commerce rules (48 hours to acknowledge, one month to resolve).
-- NCPCR POCSO e-Box; Model Tenancy Act figures.
+| Item | Result and source |
+|---|---|
+| BNS 65, 66, 70, 75, 103(1), 124, 140, 304(2), 311, 329(3)/(4) | Terms match the templates. West Bengal government copy of the BNS text; 329 also from advocatekhoj.com |
+| Arms Act 25(1), 25(1A), 25(1B), 25(9); 27(3) life or death | Match. Gazette copy of the Arms (Amendment) Act 2019 on home.odisha.gov.in |
+| NDPS small / intermediate / commercial bands and Section 27 | Match. Small quantity is up to 1 year after the 2014 amendment. The dor.gov.in table still says 6 months and is out of date |
+| NDPS Section 37 | Fixed. The 2001 amendment limits the bar to Sections 19, 24, 27A and commercial quantity (not intermediate) |
+| Motor Vehicles Act 184 (first offence 6 months to 1 year, Rs 1,000 to 5,000), 185 (first offence Rs 10,000) | Match. MV (Amendment) Act 2019 text |
+| Hit and run (Section 161) | Fixed. Compensation to Victims of Hit and Run Motor Accidents Scheme, 2022: Rs 2 lakh death, Rs 50,000 grievous hurt, from 1 April 2022 (LiveLaw) |
+| IT Act 66, 66C, 66D, 66E, 67, 67A | Match. IT Act text on PRS |
+| DV Act sections 12, 17 to 22, 31 | Match. NCW copy of the Act |
+| JJ Act 75 | Base term matches (up to 3 years or Rs 1 lakh). Heavier tiers exist and are not in the template |
+| Insurance Ombudsman Rs 30 lakh limit, 1-year limit | Match. Wait is one month, not 30 days (fixed). Insurance Ombudsman Rules 2017 on financialservices.gov.in |
+| RBI zero liability (3 working days) | Match. RBI circular of 6 July 2017. Added the 4 to 7 working day cap tier |
+| Consumer: Rs 50 lakh District limit, nil fee to Rs 5 lakh, e-commerce 48 hours / one month | Match. PIB; Consumer Disputes Redressal Commissions Rules 2020 rule 7; E-Commerce Rules 2020 rules 4(5), 6(4)(b) |
+| Model Tenancy Act: deposit cap 2 months residential, 24 hours' notice for entry | Match, but read from the 2020 draft text |
+| Imperia Structures v. Anil Patni (2020) | Match. Supreme Court judgment of 2 Nov 2020 (Bar and Bench report) |
+
+## [M] Still needs your spot-check
+
+Read each against the Act text on https://www.indiacode.nic.in before launch.
+
+- Bachpan Bachao Andolan (2013): supported by MHA / Women and Child Development advisories in search results, but I did not open them.
+- BNS 106(1): the 2-year term for a registered medical practitioner. The copy I read printed both terms side by side.
+- Arms Act Section 27(1) and 27(2) wording, and which sub-sections carry the "adequate and special reasons" proviso.
+- NDPS Section 37(1)(a) ("cognizable") and the exact "reasonable grounds" wording of 37(1)(b).
+- RBI: check whether a newer RBI direction has replaced the 2017 circular, and the exact cap per account type (Rs 5,000 to Rs 25,000).
+- Model Tenancy Act: section numbers in the final 2021 Act (the audit used the 2020 draft). It applies only where a state has adopted it.
+- Not part of the audit and still from memory: BNS 105 (life, or 5 to 10 years) and BNS 316 terms; MV Act 185 second-offence terms; the JJ Act 75 heavier tiers.
+
+Removed from this list: BNS 301 and the NCPCR POCSO e-Box. No template cites either.
 
 ## Known limits
 - Thresholds in `law_engine.py` are starting values. Re-run `scripts/eval_semantic.py` after rebuilding.

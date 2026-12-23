@@ -313,7 +313,8 @@ GROUPS = [
             "sex, language or personal belief (mob lynching), each member is liable to death or life "
             "imprisonment (Section 103(2)). Culpable homicide not amounting to murder is punished under "
             "Section 105 with life imprisonment, or with 5 to 10 years, and a fine. Causing death by a "
-            "rash or negligent act is Section 106(1) (up to 5 years and a fine). These are cognizable "
+            "rash or negligent act is Section 106(1) (up to 5 years and a fine, or up to 2 years for a "
+            "registered medical practitioner acting in a medical procedure). These are cognizable "
             "offences: the police must register an FIR, hold an inquest and send the body for a "
             "post-mortem."
         ),
@@ -379,9 +380,12 @@ GROUPS = [
             "Possessing, selling, transporting or smuggling narcotic drugs is punished by quantity: a "
             "'small' quantity can mean up to 1 year or a fine, an intermediate quantity up to 10 years, "
             "and a 'commercial' quantity 10 to 20 years with a heavy fine (for example Sections 20 and "
-            "21). Offences are cognizable and non-bailable, and under Section 37 bail for intermediate "
-            "and commercial quantities is allowed only if the court is satisfied that the accused is not "
-            "guilty and is unlikely to repeat the offence. The Act has safeguards for searches and "
+            "21). Offences are cognizable. Under Section 37 the strict bail bar applies only to offences "
+            "involving a commercial quantity and to offences under Sections 19, 24 and 27A: there the "
+            "court can grant bail only after hearing the Public Prosecutor and if it has reasonable "
+            "grounds for believing that the accused is not guilty and is not likely to commit an offence "
+            "while on bail. For smaller quantities bail is decided under the ordinary bail rules of the "
+            "BNSS. The Act has safeguards for searches and "
             "seizures (Section 42, a search of the person in front of a Gazetted Officer or Magistrate "
             "under Section 50, and sampling before a Magistrate under Section 52A), and a failure to "
             "follow them is often central to a defence, including when drugs are planted to frame "
@@ -389,7 +393,7 @@ GROUPS = [
         ),
         "outcome": (
             "Outcomes depend heavily on the quantity recovered and on whether the search and seizure "
-            "procedure was followed; early legal advice matters because bail is restricted."
+            "procedure was followed; early legal advice matters because bail can be restricted."
         ),
         "steps": [
             "If you are arrested, ask for the grounds in writing and insist on a search in front of a Gazetted Officer or Magistrate (Section 50)",
@@ -526,11 +530,12 @@ GROUPS = [
             "3. Under Section 25 as amended in 2019, unlicensed possession of an ordinary firearm carries "
             "2 to 5 years and a fine (Section 25(1B)), possessing prohibited arms or ammunition carries 7 "
             "to 14 years (Section 25(1A)), and illegal manufacture, sale, repair or conversion carries 7 "
-            "years to life (Section 25(1)); the court can go below these minimums only for adequate and "
-            "special reasons recorded in writing. Rash or celebratory firing that endangers life is "
+            "years to life (Section 25(1)); for some of these offences the court can go below the "
+            "minimum only for adequate and special reasons recorded in writing. Rash or celebratory firing that endangers life is "
             "punishable with up to 2 years or a fine up to ₹1 lakh (Section 25(9)). Using a firearm "
-            "unlawfully is punished under Section 27 (at least 3 years and up to 7 years, more for "
-            "prohibited arms, and life imprisonment or death if the use causes death), and breaching the "
+            "unlawfully is punished under Section 27 (at least 3 years and up to 7 years, 7 years to "
+            "life for prohibited arms, and life imprisonment or death if the use causes death), and "
+            "breaching the "
             "conditions of a licence is an offence under Section 30."
         ),
         "outcome": (
@@ -576,8 +581,9 @@ GROUPS = [
             "fine of ₹1,000 to ₹5,000, or both for a first offence) and drunk driving under Section 185 "
             "(up to 6 months, or a fine of ₹10,000, or both for a first offence). Injured people and "
             "families can claim compensation from the Motor Accident Claims Tribunal (Section 166), and "
-            "victims of untraced hit-and-run vehicles can claim a fixed sum from the Solatium Fund "
-            "(Section 161)."
+            "victims of untraced hit-and-run vehicles can claim a fixed sum under the Compensation to "
+            "Victims of Hit and Run Motor Accidents Scheme, 2022 (Section 161): ₹2 lakh for death and "
+            "₹50,000 for grievous hurt."
         ),
         "outcome": (
             "Injury or death cases lead to a criminal case against the driver and a separate compensation "
@@ -831,7 +837,9 @@ GROUPS = [
             "matters: report on 1930 or at cybercrime.gov.in at once so the bank can try to freeze the "
             "money. Under RBI rules, if you report an unauthorised electronic transaction within 3 "
             "working days and the fraud was not caused by your own negligence, such as sharing an OTP, "
-            "your liability can be zero."
+            "your liability can be zero. If you report after 3 but within 7 working days, your liability "
+            "is capped at ₹5,000 to ₹25,000 depending on the type of account, and after 7 days it depends "
+            "on the bank's board-approved policy."
         ),
         "outcome": (
             "Money can often be frozen only in the first hours after the transfer, so the report to 1930 "
@@ -839,7 +847,7 @@ GROUPS = [
         ),
         "steps": [
             "Call 1930 or report at cybercrime.gov.in at once and tell your bank to block the account or card",
-            "Report the unauthorised transaction to your bank in writing within 3 working days and ask for a complaint number",
+            "Report the unauthorised transaction to your bank in writing within 3 working days (liability is capped if you report within 7) and ask for a complaint number",
             "Keep screenshots, the caller's number, transaction IDs and the website address",
             "File an FIR at the nearest police station or cyber police station and follow up with the bank",
         ],
@@ -1053,8 +1061,8 @@ GROUPS = [
         "risk": "Low",
         "position": (
             "An insurer must settle or reject a claim in writing with reasons. If your claim is rejected "
-            "or delayed, first write to the insurer's grievance officer. If it is not resolved within 30 "
-            "days, you can approach the Insurance Ombudsman for your region (free of charge, for claims "
+            "or delayed, first write to the insurer's grievance officer. If it is not resolved within one "
+            "month, you can approach the Insurance Ombudsman for your region (free of charge, for claims "
             "up to ₹30 lakh, within one year of the insurer's reply), use IRDAI's Bima Bharosa grievance "
             "portal, or file a complaint under the Consumer Protection Act, 2019. Ask for the exact "
             "policy clause the insurer relied on."
@@ -1066,7 +1074,7 @@ GROUPS = [
         "steps": [
             "Request the rejection letter and the policy clause the insurer relied on, in writing",
             "Complain to the insurer's grievance officer and keep the acknowledgement",
-            "If unresolved within 30 days, approach the Insurance Ombudsman for your region or use IRDAI Bima Bharosa",
+            "If unresolved within one month, approach the Insurance Ombudsman for your region or use IRDAI Bima Bharosa",
             "The Consumer Commission remains available if the Ombudsman route does not work",
         ],
         "situations": [
