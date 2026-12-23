@@ -24,7 +24,7 @@ class Settings(BaseSettings):
     llm_model: str = ""
     llm_timeout_s: float = 8.0
     llm_daily_cap: int = 300
-    llm_per_ip_per_min: int = 6
+    llm_per_ip_per_min: int = 10
     llm_cache_size: int = 256
 
     # extra="ignore" so leftover env vars from the old deployment (SECRET_KEY, OPENAI_*) don't crash startup.

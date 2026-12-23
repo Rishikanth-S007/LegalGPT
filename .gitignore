@@ -14,13 +14,11 @@ __pycache__/
 venv/
 *.egg-info/
 
-# ML Model files — FAISS index is small (746KB), safe to commit
+# ML model files (the embedding model is downloaded at build time by scripts/prefetch_model.py)
 backend/models/
 *.bin
 *.gguf
-# Exclude FAISS files by default, but allow specific ones below
 *.faiss
-!backend/data/legal_index.faiss
 
 # Database
 *.db
@@ -31,6 +29,8 @@ legal_gpt.db
 
 # Node
 node_modules/
+build/
+frontend/build/
 frontend/node_modules/
 npm-debug.log
 

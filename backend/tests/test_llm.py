@@ -204,3 +204,47 @@ def test_context_includes_related_entries(monkeypatch):
     calls = fake_post(monkeypatch, GOOD_EN)
     llm.enhance(result(), "q theft", "en", "ip")
     assert "RELATED ENTRY 1" in calls[0][1]["content"] and "Related text" in calls[0][1]["content"]
+
+
+# ---- Hindi query normalisation ------------------------------------------------------------------
+HINDI_Q = "मेरा बटुआ चोरी हो गया"
+
+
+def test_english_queries_are_never_sent_for_translation(monkeypatch):
+    calls = fake_post(monkeypatch, "x")
+    assert llm.prepare_query("They stole my wallet", "ip") == ("They stole my wallet", None)
+    assert not calls
+
+
+def test_hindi_query_is_translated_for_the_engine(monkeypatch):
+    calls = fake_post(monkeypatch, "My wallet was stolen.")
+    assert llm.prepare_query(HINDI_Q, "ip") == ("My wallet was stolen.", "translation")
+    assert "untrusted" in calls[0][0]["content"] and HINDI_Q in calls[0][1]["content"]
+
+
+@pytest.mark.parametrize("raw", ["मेरा बटुआ चोरी हो गया", "", "ab", '{"fits": true}', "x" * 700])
+def test_bad_translation_falls_back_to_hindi_rules(monkeypatch, raw):
+    fake_post(monkeypatch, raw)
+    assert llm.prepare_query(HINDI_Q, "ip") == (HINDI_Q, "hindi_rules")
+
+
+def test_translation_prefix_and_quotes_are_stripped(monkeypatch):
+    fake_post(monkeypatch, 'Translation: "My wallet was stolen."')
+    assert llm.prepare_query(HINDI_Q, "ip")[0] == "My wallet was stolen."
+
+
+def test_translation_is_cached_and_shares_the_failure_breaker(monkeypatch):
+    calls = fake_post(monkeypatch, "My wallet was stolen.")
+    llm.prepare_query(HINDI_Q, "ip")
+    llm.prepare_query(HINDI_Q, "other")
+    assert len(calls) == 1
+    calls = fake_post(monkeypatch, llm.LLMError("rate_limited", retry_after=60))
+    assert llm.prepare_query("मेरी गाड़ी को टक्कर मार दी", "ip")[1] == "hindi_rules"
+    assert llm.prepare_query("मेरी बेटी कल से घर नहीं लौटी", "ip")[1] == "hindi_rules" and len(calls) == 1  # breaker open
+    assert llm.enhance(result(), "q theft", "en", "ip")["fallback_reason"] == "cooldown"
+
+
+def test_no_key_means_hindi_rules_only(monkeypatch):
+    monkeypatch.setattr(settings, "llm_api_key", "")
+    calls = fake_post(monkeypatch, "x")
+    assert llm.prepare_query(HINDI_Q, "ip") == (HINDI_Q, "hindi_rules") and not calls

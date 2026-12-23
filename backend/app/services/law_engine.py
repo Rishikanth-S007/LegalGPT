@@ -21,6 +21,7 @@ from typing import Dict, List, Optional, Tuple
 
 import numpy as np
 
+from app.services.hindi_terms import has_devanagari
 from app.services.legal_router import HYBRID, route
 
 BASE = os.path.dirname(os.path.abspath(__file__))
@@ -183,6 +184,28 @@ def _out_of_scope() -> dict:
     }
 
 
+def _hindi_keyword_result(category: str) -> Optional[dict]:
+    """Devanagari query routed by keyword, with no usable embedding signal.
+
+    The embedding model is English-only, so there is nothing to choose between the records of the
+    category. Return the first one and say so (low_confidence); the UI shows it as the closest match
+    and the LLM layer skips it.
+    """
+    idx = _by_category.get(category, [])
+    if not idx:
+        return None
+    rec = _kb[idx[0]]
+    return {
+        "structured_data": dict(rec["structured"]),
+        "category": category,
+        "method": "keyword",
+        "match_score": None,
+        "low_confidence": True,
+        "relevant_statute": rec["statute"],
+        "source_situation": rec["situation"],
+    }
+
+
 def _hybrid_result(query: str) -> dict:
     dv, score = _best_in_category(query, "Domestic Violence")
     if dv is None:
@@ -216,6 +239,9 @@ def predict(query: str) -> dict:
         return _out_of_scope()
 
     category = route(q)
+    dev = has_devanagari(q)
+    if dev:  # English-only embeddings: similarity scores say nothing about Hindi text
+        return (_hindi_keyword_result(category) if category and category != HYBRID else None) or _out_of_scope()
     if category == HYBRID:
         return _hybrid_result(q)
 

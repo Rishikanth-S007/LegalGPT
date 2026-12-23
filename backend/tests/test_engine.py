@@ -144,3 +144,22 @@ def test_builder_game_query_is_distrusted_by_the_similarity_guard(engine, monkey
     monkeypatch.setattr(eng, "route", lambda q: "Labour Law")
     _sims(monkeypatch, {6: 0.10})
     assert eng.predict("best builder game on pc")["category"] != "Labour Law"
+
+
+def test_hindi_keyword_hit_returns_a_hedged_record_not_out_of_scope(engine, monkeypatch):
+    # English-only embeddings: no similarity is consulted for Devanagari, the category default is used
+    monkeypatch.setattr(eng, "_embed", lambda text: (_ for _ in ()).throw(AssertionError("embedding must not run")))
+    r = eng.predict("मेरा बटुआ चोरी हो गया")
+    assert r["category"] == "Theft/Robbery" and r["method"] == "keyword"
+    assert r["low_confidence"] is True and r["match_score"] is None
+
+
+def test_hindi_text_with_no_keyword_is_out_of_scope_without_semantic_search(engine, monkeypatch):
+    monkeypatch.setattr(eng, "_embed", lambda text: (_ for _ in ()).throw(AssertionError("embedding must not run")))
+    assert eng.predict("आज मौसम कैसा है")["category"] is None
+
+
+def test_english_translation_of_hindi_goes_through_the_normal_path(engine, monkeypatch):
+    _sims(monkeypatch, {3: 0.8})
+    r = eng.predict("Someone stole my wallet")
+    assert r["category"] == "Theft/Robbery" and r["low_confidence"] is False and r["match_score"] == 0.8

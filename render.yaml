@@ -12,8 +12,6 @@ services:
         value: 3.12.4
       - key: JWT_SECRET
         generateValue: true
-      - key: GOOGLE_CLIENT_ID
-        value: 457325539713-as07rmv14vodsovqnht0qn4b1f4k9oiu.apps.googleusercontent.com
       - key: CORS_ORIGINS
         value: https://legal-gpt-opal.vercel.app
       # Free instances have no persistent disk: SQLite is rebuilt (and scholarships re-seeded) on each start.
@@ -22,3 +20,11 @@ services:
       # Set to 0 if the instance runs out of memory; keyword routing keeps working.
       - key: SEMANTIC
         value: "1"
+      # Optional LLM layer (Hindi explanations and Hindi query translation). Without a key the app runs
+      # template-only. Set the model and key in the Render dashboard; they are not stored in git.
+      - key: LLM_PROVIDER
+        value: gemini
+      - key: LLM_MODEL
+        sync: false
+      - key: LLM_API_KEY
+        sync: false

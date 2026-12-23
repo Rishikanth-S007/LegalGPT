@@ -9,6 +9,8 @@ as whole words. Rule order matters: the first category that matches wins.
 import re
 from typing import Callable, List, Optional, Tuple
 
+from app.services.hindi_terms import has_devanagari, route_hindi  # noqa: E402
+
 HYBRID = "DV Act + POCSO Act"
 
 # Must match as whole words (no suffix), because as prefixes they hit unrelated words.
@@ -219,6 +221,10 @@ _legal_signal = _rx(LEGAL_SIGNAL)
 
 def route(query: str) -> Optional[str]:
     """Return the category name, or None when no rule matches."""
+    if has_devanagari(query):
+        hit = route_hindi(query)
+        if hit is not None:
+            return hit
     q = query.lower()
     for category, matches in RULES:
         if matches(q):

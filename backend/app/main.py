@@ -101,10 +101,15 @@ def predict(req: QueryRequest, request: Request):
     if not law_engine.status()["kb_ready"]:
         raise HTTPException(status_code=503, detail="Knowledge base is not loaded.")
     try:
-        result = law_engine.predict(req.query)
         # Behind Render's proxy the client address is the first X-Forwarded-For entry.
         fwd = request.headers.get("x-forwarded-for", "")
         ip = fwd.split(",")[0].strip() or (request.client.host if request.client else "")
+        # Hindi input: the embedding model is English-only, so the LLM first restates the situation in
+        # English for routing and retrieval. Without it the Devanagari keyword rules take over.
+        engine_query, via = llm_service.prepare_query(req.query, ip)
+        result = law_engine.predict(engine_query)
+        if via:
+            result["routed_via"] = via
         return {"response": llm_service.enhance(result, req.query, req.language, ip)}
     except law_engine.EngineWarming:
         raise HTTPException(status_code=503, detail="The semantic model is still warming up. Try again in a few seconds.")

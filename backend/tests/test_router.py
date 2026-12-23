@@ -70,3 +70,49 @@ def test_routes_to_expected_category(query, expected):
 def test_non_legal_queries_are_not_routed(query):
     assert route(query) is None
     assert not has_legal_signal(query)
+
+
+# ---- Devanagari routing -------------------------------------------------------------------------
+@pytest.mark.parametrize("query, category", [
+    ("मेरा बटुआ चोरी हो गया", "Theft/Robbery"),
+    ("मालिक ने तीन महीने से मेरी तनख़्वाह नहीं दी", "Labour Law"),      # nukta form
+    ("मालिक ने तीन महीने से मेरी तनख्वाह नहीं दी", "Labour Law"),      # same word without nukta
+    ("बिल्डर ने मेरे फ़्लैट में तीन साल की देरी कर दी", "Consumer Issues"),
+    ("पुलिस ने मेरी FIR दर्ज करने से मना कर दिया", "Police & FIR Procedure"),
+    ("मकान मालिक सिक्योरिटी डिपॉज़िट वापस नहीं कर रहा", "Property Disputes"),   # landlord beats "मालिक ने"
+    ("मेरे पति मुझे रोज़ मारते हैं", "Domestic Violence"),
+    ("किसी ने मेरे फ़ोन से ओटीपी लेकर पैसे निकाल लिए", "Cybercrime"),
+    ("मेरी बेटी कल से घर नहीं लौटी", "Kidnapping/Abduction"),
+    ("मेरी गाड़ी को टक्कर मार दी", "Motor Vehicles Act Violations"),
+    ("सीनियर्स मुझे रैगिंग कर रहे हैं", "Education & Student Rights"),
+    ("उसने मुझे चाकू से जान से मारने की कोशिश की", "Murder/Homicide"),
+    ("पुलिस ने मेरे भाई को गिरफ्तार कर लिया", "Police & FIR Procedure"),
+])
+def test_hindi_queries_route(query, category):
+    assert route(query) == category
+
+
+@pytest.mark.parametrize("query", [
+    "आज मौसम कैसा है",
+    "मुझे चाय पसंद है",
+    "पति के साथ बाज़ार गई थी",
+    "मेरे पति ऑफिस गए",
+    "बच्चों के लिए कहानी सुनाओ",
+])
+def test_hindi_small_talk_does_not_route(query):
+    assert route(query) is None
+
+
+def test_devanagari_boundaries_are_vowel_sign_safe():
+    from app.services.hindi_terms import norm
+    import re
+    # Python's \b misses the end of "चोरी" (the final ी is not a word character) ...
+    assert re.search(r"चोरी\b", "चोरी हो") is None
+    # ... so the router uses an explicit start check, which still blocks mid-word hits.
+    assert route("चोरी हो गई") == "Theft/Robbery"
+    assert route("अचोरीक शब्द") is None
+    assert norm("तनख़्वाह") == norm("तनख्वाह")
+
+
+def test_english_routing_is_unchanged_when_a_query_mixes_scripts():
+    assert route("They stole my wallet, मदद चाहिए") == "Theft/Robbery"
